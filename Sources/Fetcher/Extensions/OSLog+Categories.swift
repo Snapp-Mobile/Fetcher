@@ -1,0 +1,22 @@
+//
+//  OSLog+Categories.swift
+//  
+//
+//  Created by Ilian Konchev on 17.06.20.
+//  Copyright © 2020 Ilian Konchev. All rights reserved.
+//
+import Foundation
+import os.log
+
+public extension OSLog {
+    private static var subsystem = Bundle.main.bundleIdentifier!
+
+    /// Logs the view cycles like viewDidLoad.
+    static let viewCycle = OSLog(subsystem: subsystem, category: "ViewCycle")
+    /// Logs the API data-related info
+    static let apiData = OSLog(subsystem: subsystem, category: "APIData")
+    /// Logs generic app info
+    static let app = OSLog(subsystem: subsystem, category: "Application")
+    /// Logs out the info that goes to file loggers
+    static let fileLogger = OSLog(subsystem: subsystem, category: "FileLogger")
+}
