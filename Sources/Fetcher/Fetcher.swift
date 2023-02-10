@@ -11,7 +11,7 @@ import Foundation
 import os
 
 /// API Client
-public struct Fetcher {
+public struct Fetcher: Sendable {
     public let environment: FetcherEnvironment
 
     /// Create an instance of the client
@@ -27,9 +27,9 @@ public struct Fetcher {
         let decoder = JSONDecoder()
         do {
             let errorResponse = try decoder.decode(ServerErrorResponse.self, from: data)
-            throw APIError.serverError(reason: errorResponse.message)
+            throw errorResponse.apiError
         } catch let error {
-            throw APIError.apiError(reason: error.localizedDescription)
+            throw handleError(error)
         }
     }
 
@@ -41,8 +41,8 @@ public struct Fetcher {
         do {
             let errorResponse = try decoder.decode(TokenErrorResponse.self, from: data)
             return errorResponse.apiError
-        } catch {
-            return APIError.badRequest
+        } catch let error {
+            return handleError(error)
         }
     }
 
@@ -63,7 +63,7 @@ public struct Fetcher {
                 context.codingPath.map(\.stringValue).joined(separator: ".")
                 errorToReport = "\(context.debugDescription) - (type: \(type), \(details))"
             @unknown default:
-                break
+                return APIError.unknown
             }
             return .parserError(reason: errorToReport)
         } else if let error = error as? APIError {

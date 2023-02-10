@@ -8,9 +8,9 @@
 import Foundation
 
 /// Protocol that describes the Environment that the networking operates in
-public protocol FetcherEnvironment {
+public protocol FetcherEnvironment: Sendable {
     /// A URL session to use for making the requests
-    var urlSession: URLSession { get set }
+    var urlSession: URLSession { get }
     /// A flag that shows if the networking is abailable
     var isNetworkingAvailable: Bool { get }
     /// The API Errors logger, see ``Fetcher/FetcherLogger``

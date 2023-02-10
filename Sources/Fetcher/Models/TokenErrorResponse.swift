@@ -8,7 +8,7 @@
 import Foundation
 
 /// Model that represents a Server API Error
-struct TokenErrorResponse: Decodable, Sendable {
+struct TokenErrorResponse: Codable, Sendable {
     let code: String
     let detail: String
     let message: String

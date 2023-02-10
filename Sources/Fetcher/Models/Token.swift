@@ -41,7 +41,7 @@ public struct Token: Codable, Sendable {
 
     /// A flag to determine if the access token is expired
     public var isAccessTokenExpired: Bool {
-        let now = Date().addingTimeInterval(-180).timeIntervalSince1970
+        let now = Date().addingTimeInterval(180).timeIntervalSince1970
         return TimeInterval(expiresIn) < now
     }
 

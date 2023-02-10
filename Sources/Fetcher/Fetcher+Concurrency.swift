@@ -41,12 +41,7 @@ public extension Fetcher {
 
             return data
         } catch let error {
-            await environment.apiErrorsLogger?.logMessage("Fetcher Error <-- \(error.localizedDescription)")
-            if let error = error as? APIError {
-                throw error
-            } else {
-                throw APIError.apiError(reason: error.localizedDescription)
-            }
+            throw handleError(error)
         }
     }
 

@@ -8,7 +8,7 @@
 import Foundation
 
 /// Model that represents a Server API Error
-struct ServerErrorResponse: Decodable, Sendable {
+struct ServerErrorResponse: Codable, Sendable {
     let message: String
 
     /// the Zeplin API error as a ``Fetcher/APIError``

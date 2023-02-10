@@ -9,7 +9,7 @@
 import Foundation
 
 /// A protocol that describes the URL endpoint semantically
-public protocol APIURL {
+public protocol APIURL: Sendable {
     /// Path for the URL
     var path: String { get }
     /// Request method (GET, POST, PATCH, DELETE or HEAD)
