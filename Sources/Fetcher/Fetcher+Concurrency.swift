@@ -14,7 +14,7 @@ public extension Fetcher {
     /// - Parameter request: The `URLRequest` to perform
     /// - Returns: The response's `Data` or ``Fetcher/APIError``
     func perform(_ request: URLRequest) async throws -> Data {
-        guard environment.isNetworkingAvailable else {
+        guard await environment.isNetworkingAvailable else {
             throw APIError.noConnectionAvailable
         }
         os_log("^^^ %@", log: .apiData, type: .debug, request.url?.absoluteString ?? "")
@@ -116,7 +116,7 @@ public extension Fetcher {
             throw APIError.unknownRequest
         }
 
-        guard environment.isNetworkingAvailable else {
+        guard await environment.isNetworkingAvailable else {
             throw APIError.noConnectionAvailable
         }
 
