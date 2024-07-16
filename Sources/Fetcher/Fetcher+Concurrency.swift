@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import os.log
+import OSLog
 
 @available(iOS 13.0, macOS 11.0, *)
 public extension Fetcher {

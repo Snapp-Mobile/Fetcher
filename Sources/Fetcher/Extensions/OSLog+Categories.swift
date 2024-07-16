@@ -6,10 +6,10 @@
 //  Copyright © 2020 Ilian Konchev. All rights reserved.
 //
 import Foundation
-import os.log
+import OSLog
 
 public extension OSLog {
-    private static var subsystem = Bundle.main.bundleIdentifier!
+    private static let subsystem = Bundle.main.bundleIdentifier!
 
     /// Logs the view cycles like viewDidLoad.
     static let viewCycle = OSLog(subsystem: subsystem, category: "ViewCycle")
