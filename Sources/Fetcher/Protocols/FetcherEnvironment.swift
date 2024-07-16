@@ -12,7 +12,7 @@ public protocol FetcherEnvironment: Sendable {
     /// A URL session to use for making the requests
     var urlSession: URLSession { get }
     /// A flag that shows if the networking is abailable
-    var isNetworkingAvailable: Bool { get }
+    @MainActor var isNetworkingAvailable: Bool { get }
     /// The API Errors logger, see ``Fetcher/FetcherLogger``
     var apiErrorsLogger: FetcherLogger? { get }
     /// Updates the current token to a new one
