@@ -10,9 +10,15 @@ import os.log
 
 @available(iOS 13.0, macOS 11.0, *)
 extension Fetcher {
-    // Execute an `URLRequest` and return the response data
-    /// - Parameter request: The `URLRequest` to perform
-    /// - Returns: The response's `Data` or ``Fetcher/APIError``
+    /// Executes an `URLRequest` and returns the response data.
+    ///
+    /// This method performs the given `URLRequest` asynchronously. It first checks for network availability.
+    /// If the request is successful and returns a 2xx status code, the response data is returned.
+    /// Otherwise, it attempts to parse an error from the response and throws an appropriate `APIError`.
+    ///
+    /// - Parameter request: The `URLRequest` to perform.
+    /// - Returns: The response's `Data`.
+    /// - Throws: An `APIError` if the request fails, if there is no network connection, or if the response code is not in the 200-299 range.
     public func perform(_ request: URLRequest) async throws -> Data {
         guard environment.isNetworkingAvailable else {
             throw APIError.noConnectionAvailable
@@ -45,8 +51,18 @@ extension Fetcher {
         }
     }
 
-    /// Execute a request to an ``Fetcher/APIURL``
-    /// - Returns: A type hinted response or an ``Fetcher/APIError``
+    /// Executes a request for a decodable object from an ``APIURL``.
+    ///
+    /// This method creates and performs a request for the given ``APIURL``. If the request fails with an
+    /// `unauthorized` error and `allowRetry` is `true`, it will attempt to refresh the token and
+    /// retry the request once.
+    ///
+    /// - Parameters:
+    ///   - apiURL: The ``APIURL`` endpoint to fetch from.
+    ///   - token: An optional `Token` to use for authorization.
+    ///   - allowRetry: A boolean indicating whether to retry the request after a token refresh.
+    /// - Returns: A decoded object of type `T`.
+    /// - Throws: An `APIError` if the request fails, including `userLoggedOut` if token refresh fails or is not allowed.
     public func fetch<T: Decodable>(_ apiURL: APIURL, token: Token?, allowRetry: Bool = true) async throws -> T {
         guard let request = apiURL.request(token: token) else {
             throw APIError.unknownRequest
@@ -71,15 +87,29 @@ extension Fetcher {
         }
     }
 
-    /// Execute a request to an ``Fetcher/APIURL`` by attempting to get and refresh the token, if needed
-    /// - Returns: A type hinted response or an ``Fetcher/APIError``
+    /// Executes a request for a decodable object, automatically handling token retrieval.
+    ///
+    /// This method retrieves a token from the environment and then calls the fetch method to execute the request.
+    /// It simplifies the process of making an authenticated request by managing the token internally.
+    ///
+    /// - Parameter apiURL: The ``APIURL`` endpoint to fetch from.
+    /// - Returns: A decoded object of type `T`.
+    /// - Throws: An `APIError` if token retrieval or the request fails.
     public func fetch<T: Decodable>(_ apiURL: APIURL) async throws -> T {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         return try await fetch(apiURL, token: token)
     }
 
-    /// Execute a request to an ``Fetcher/APIURL`` by attemptng to refresh the token first, if needed
-    /// - Returns: A boolean representing a successful response or an ``Fetcher/APIError``
+    /// Executes a request to an ``APIURL`` and returns whether the request was successful.
+    ///
+    /// This method is useful for endpoints where the response body is not important, but the success of the call (indicated by a 2xx HTTP status) is.
+    /// It handles token retrieval and optional request retry on authorization failure.
+    ///
+    /// - Parameters:
+    ///   - apiURL: The ``APIURL`` endpoint to call.
+    ///   - allowRetry: A boolean indicating whether to retry the request after a token refresh.
+    /// - Returns: `true` if the request was successful, otherwise throws an error.
+    /// - Throws: An `APIError` if the request fails, including `userLoggedOut` if token refresh fails or is not allowed.
     public func fetch(_ apiURL: APIURL, allowRetry: Bool = true) async throws -> Bool {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         guard let request = apiURL.request(token: token) else {
@@ -103,13 +133,17 @@ extension Fetcher {
         }
     }
 
-    /// Execute a request to a ``Fetcher/APIURL`` and check if the response headers match a specific HTTP code
+    /// Executes a request and checks if the response's HTTP status code matches an expected value.
     ///
-    /// This method attempts to refresh the access token in the environment before calling the API endpoint
+    /// This method automatically handles token retrieval and can retry the request if an authorization failure occurs.
+    /// It is useful for verifying API call outcomes that are communicated solely through HTTP status codes, such as a `204 No Content`.
+    ///
     /// - Parameters:
-    ///   - apiURL: The APIURL to call
-    ///   - code: The expected HTTP response code
-    /// - Returns: A boolean representing a matched HTTP response code or an ``Fetcher/APIError``
+    ///   - apiURL: The ``APIURL`` to call.
+    ///   - expectedCode: The expected HTTP response code.
+    ///   - allowRetry: A boolean indicating whether to retry the request after a token refresh.
+    /// - Returns: `true` if the HTTP response code matches `expectedCode`.
+    /// - Throws: An `APIError` if the network request fails, if the status code does not match, or if token refresh fails.
     public func matchHTTPCode(_ apiURL: APIURL, code expectedCode: Int, allowRetry: Bool = true) async throws -> Bool {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         guard let request = apiURL.request(token: token) else {
@@ -146,10 +180,16 @@ extension Fetcher {
         }
     }
 
-    /// Execute requests to two separate APIURLs and waits for both of them to reply
+    /// Executes two API requests concurrently and returns a tuple of their results.
     ///
-    /// This method attempts to refresh the access token in the environment before calling the API endpoint
-    /// - Returns: A tuple of the results or an ``Fetcher/APIError``
+    /// This method automatically handles token retrieval and refresh. If the token is expired, it refreshes it
+    /// before initiating the concurrent requests. Both requests are performed in parallel.
+    ///
+    /// - Parameters:
+    ///   - apiURL: The first ``APIURL`` to fetch from.
+    ///   - apiURL2: The second ``APIURL`` to fetch from.
+    /// - Returns: A tuple `(T1, T2)` containing the decoded results of the two requests.
+    /// - Throws: An `APIError` if token handling or any of the requests fail.
     public func fetchBoth<T1: Decodable, T2: Decodable>(_ apiURL: APIURL, _ apiURL2: APIURL) async throws -> (T1, T2) {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         if token?.isAccessTokenExpired == true {
@@ -167,11 +207,17 @@ extension Fetcher {
         }
     }
 
-    /// Execute requests to three separate APIURLs and waits for all of them to reply
+    /// Executes three API requests concurrently and returns a tuple of their results.
     ///
-    /// This method attempts to refresh the access token in the environment before calling the API endpoint
-    /// - Returns: A tuple of the results or an ``Fetcher/APIError``
-    // swiftlint:disable large_tuple
+    /// This method automatically handles token retrieval and refresh. If the token is expired, it refreshes it
+    /// before initiating the concurrent requests. All three requests are performed in parallel.
+    ///
+    /// - Parameters:
+    ///   - apiURL: The first ``APIURL`` to fetch from.
+    ///   - apiURL2: The second ``APIURL`` to fetch from.
+    ///   - apiURL3: The third ``APIURL`` to fetch from.
+    /// - Returns: A tuple `(T1, T2, T3)` containing the decoded results of the three requests.
+    /// - Throws: An `APIError` if token handling or any of the requests fail.
     public func fetchBoth<T1: Decodable, T2: Decodable, T3: Decodable>(
         _ apiURL: APIURL,
         _ apiURL2: APIURL,
