@@ -1,5 +1,9 @@
 # ``Fetcher``
 
+@Metadata {
+    @PageImage(purpose: icon, source:"logo")
+}
+
 A lightweight, modern, and robust REST API client written in Swift.
 
 ## Overview
