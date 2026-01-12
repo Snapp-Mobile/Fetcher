@@ -1,6 +1,6 @@
 //
 //  ServerErrorResponse.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 20.10.21.
 //

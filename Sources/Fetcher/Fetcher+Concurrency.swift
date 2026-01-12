@@ -1,6 +1,6 @@
 //
 //  Fetcher+Concurrency.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 30.10.21.
 //
@@ -9,11 +9,11 @@ import Foundation
 import os.log
 
 @available(iOS 13.0, macOS 11.0, *)
-public extension Fetcher {
+extension Fetcher {
     // Execute an `URLRequest` and return the response data
     /// - Parameter request: The `URLRequest` to perform
     /// - Returns: The response's `Data` or ``Fetcher/APIError``
-    func perform(_ request: URLRequest) async throws -> Data {
+    public func perform(_ request: URLRequest) async throws -> Data {
         guard environment.isNetworkingAvailable else {
             throw APIError.noConnectionAvailable
         }
@@ -47,7 +47,7 @@ public extension Fetcher {
 
     /// Execute a request to an ``Fetcher/APIURL``
     /// - Returns: A type hinted response or an ``Fetcher/APIError``
-    func fetch<T: Decodable>(_ apiURL: APIURL, token: Token?, allowRetry: Bool = true) async throws -> T {
+    public func fetch<T: Decodable>(_ apiURL: APIURL, token: Token?, allowRetry: Bool = true) async throws -> T {
         guard let request = apiURL.request(token: token) else {
             throw APIError.unknownRequest
         }
@@ -73,14 +73,14 @@ public extension Fetcher {
 
     /// Execute a request to an ``Fetcher/APIURL`` by attempting to get and refresh the token, if needed
     /// - Returns: A type hinted response or an ``Fetcher/APIError``
-    func fetch<T: Decodable>(_ apiURL: APIURL) async throws -> T {
+    public func fetch<T: Decodable>(_ apiURL: APIURL) async throws -> T {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         return try await fetch(apiURL, token: token)
     }
 
     /// Execute a request to an ``Fetcher/APIURL`` by attemptng to refresh the token first, if needed
     /// - Returns: A boolean representing a successful response or an ``Fetcher/APIError``
-    func fetch(_ apiURL: APIURL, allowRetry: Bool = true) async throws -> Bool {
+    public func fetch(_ apiURL: APIURL, allowRetry: Bool = true) async throws -> Bool {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         guard let request = apiURL.request(token: token) else {
             throw APIError.unknownRequest
@@ -110,7 +110,7 @@ public extension Fetcher {
     ///   - apiURL: The APIURL to call
     ///   - code: The expected HTTP response code
     /// - Returns: A boolean representing a matched HTTP response code or an ``Fetcher/APIError``
-    func matchHTTPCode(_ apiURL: APIURL, code expectedCode: Int, allowRetry: Bool = true) async throws -> Bool {
+    public func matchHTTPCode(_ apiURL: APIURL, code expectedCode: Int, allowRetry: Bool = true) async throws -> Bool {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         guard let request = apiURL.request(token: token) else {
             throw APIError.unknownRequest
@@ -150,7 +150,7 @@ public extension Fetcher {
     ///
     /// This method attempts to refresh the access token in the environment before calling the API endpoint
     /// - Returns: A tuple of the results or an ``Fetcher/APIError``
-    func fetchBoth<T1: Decodable, T2: Decodable>(_ apiURL: APIURL, _ apiURL2: APIURL) async throws -> (T1, T2) {
+    public func fetchBoth<T1: Decodable, T2: Decodable>(_ apiURL: APIURL, _ apiURL2: APIURL) async throws -> (T1, T2) {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         if token?.isAccessTokenExpired == true {
             let updatedToken = try await environment.refreshToken(token, using: self)
@@ -172,7 +172,11 @@ public extension Fetcher {
     /// This method attempts to refresh the access token in the environment before calling the API endpoint
     /// - Returns: A tuple of the results or an ``Fetcher/APIError``
     // swiftlint:disable large_tuple
-    func fetchBoth<T1: Decodable, T2: Decodable, T3: Decodable>(_ apiURL: APIURL, _ apiURL2: APIURL, _ apiURL3: APIURL) async throws -> (T1, T2, T3) {
+    public func fetchBoth<T1: Decodable, T2: Decodable, T3: Decodable>(
+        _ apiURL: APIURL,
+        _ apiURL2: APIURL,
+        _ apiURL3: APIURL
+    ) async throws -> (T1, T2, T3) {
         let token = try await environment.getToken(logger: environment.apiErrorsLogger)
         if token?.isAccessTokenExpired == true {
             let updatedToken = try await environment.refreshToken(token, using: self)

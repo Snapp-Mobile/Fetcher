@@ -1,6 +1,6 @@
 //
 //  Token.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 31.10.21.
 //
@@ -27,11 +27,13 @@ public struct Token: Codable, Sendable {
     ///   - refreshToken: Refresh token that allows you to obtain access tokens
     ///   - refreshExpiresIn: Refresh token's lifetime in seconds
     ///   - tokenType: Type of the token returned
-    public init(accessToken: String,
-                expiresIn: Int32,
-                refreshToken: String,
-                refreshExpiresIn: Int32,
-                tokenType: String) {
+    public init(
+        accessToken: String,
+        expiresIn: Int32,
+        refreshToken: String,
+        refreshExpiresIn: Int32,
+        tokenType: String
+    ) {
         self.accessToken = accessToken
         self.expiresIn = expiresIn
         self.refreshToken = refreshToken

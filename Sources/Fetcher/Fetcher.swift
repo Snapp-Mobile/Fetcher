@@ -1,6 +1,6 @@
 //
 //  Fetcher.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 13.02.20.
 //  Copyright © 2020 Ilian Konchev. All rights reserved.
@@ -51,16 +51,19 @@ public struct Fetcher: Sendable {
             var errorToReport = error.localizedDescription
             switch error {
             case .dataCorrupted(let context):
-                let details = context.underlyingError?.localizedDescription ??
-                context.codingPath.map(\.stringValue).joined(separator: ".")
+                let details =
+                    context.underlyingError?.localizedDescription
+                    ?? context.codingPath.map(\.stringValue).joined(separator: ".")
                 errorToReport = "\(context.debugDescription) - (\(details))"
             case let .keyNotFound(key, context):
-                let details = context.underlyingError?.localizedDescription ??
-                context.codingPath.map(\.stringValue).joined(separator: ".")
+                let details =
+                    context.underlyingError?.localizedDescription
+                    ?? context.codingPath.map(\.stringValue).joined(separator: ".")
                 errorToReport = "\(context.debugDescription) - (key: \(key), \(details))"
             case let .typeMismatch(type, context), let .valueNotFound(type, context):
-                let details = context.underlyingError?.localizedDescription ??
-                context.codingPath.map(\.stringValue).joined(separator: ".")
+                let details =
+                    context.underlyingError?.localizedDescription
+                    ?? context.codingPath.map(\.stringValue).joined(separator: ".")
                 errorToReport = "\(context.debugDescription) - (type: \(type), \(details))"
             @unknown default:
                 return APIError.unknown

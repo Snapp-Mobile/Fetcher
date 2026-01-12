@@ -1,6 +1,6 @@
 //
 //  URLSession+Backports.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 18.11.21.
 //
@@ -8,8 +8,8 @@
 import Foundation
 
 @available(iOS, deprecated: 15.0, message: "Use the built-in API instead")
-public extension URLSession {
-    func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+extension URLSession {
+    public func data(for request: URLRequest) async throws -> (Data, URLResponse) {
         try await withCheckedThrowingContinuation { continuation in
             let task = self.dataTask(with: request) { data, response, error in
                 guard let data = data, let response = response else {
@@ -24,7 +24,7 @@ public extension URLSession {
         }
     }
 
-    func download(for request: URLRequest) async throws -> (URL, URLResponse) {
+    public func download(for request: URLRequest) async throws -> (URL, URLResponse) {
         try await withCheckedThrowingContinuation { completion in
             let task = self.downloadTask(with: request) { url, response, error in
                 guard let url = url, let response = response else {

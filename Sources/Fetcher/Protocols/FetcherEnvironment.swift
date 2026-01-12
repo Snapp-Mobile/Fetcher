@@ -1,6 +1,6 @@
 //
 //  FetcherEnvironment.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 30.10.21.
 //
