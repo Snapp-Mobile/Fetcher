@@ -13,7 +13,7 @@ struct TokenErrorResponse: Codable, Sendable {
     let detail: String
     let message: String
 
-    /// the Zeplin API error as a ``Fetcher/APIError``
+    /// The API error as a ``Fetcher/APIError``
     var apiError: APIError {
         .tokenError(reason: message + "\n" + detail, code: code)
     }

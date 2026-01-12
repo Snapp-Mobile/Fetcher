@@ -11,7 +11,7 @@ import Foundation
 struct ServerErrorResponse: Codable, Sendable {
     let message: String
 
-    /// the Zeplin API error as a ``Fetcher/APIError``
+    /// The API error as a ``Fetcher/APIError``
     var apiError: APIError {
         .serverError(reason: message)
     }

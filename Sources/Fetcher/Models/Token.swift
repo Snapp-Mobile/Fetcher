@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// A model that represents an access token for the Zeplin API
+/// A model that represents an access token for an API
 public struct Token: Codable, Sendable {
     /// Access token that allows you to make requests to the API on behalf of a user
     public let accessToken: String
@@ -20,7 +20,7 @@ public struct Token: Codable, Sendable {
     /// Type of the token returned
     public let tokenType: String
 
-    /// Create a `ZeplinToken` instance
+    /// Create a `Token` instance
     /// - Parameters:
     ///   - accessToken: Access token that allows you to make requests to the API on behalf of a user
     ///   - expiresIn: Access token's lifetime in seconds
