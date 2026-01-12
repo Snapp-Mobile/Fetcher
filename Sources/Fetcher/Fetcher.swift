@@ -30,7 +30,7 @@ public struct Fetcher: Sendable {
     public let environment: FetcherEnvironment
 
     /// Create an instance of the client
-    /// - Parameter environment: the ``Fetcher/Environment`` the client will operate in
+    /// - Parameter environment: the ``Fetcher/FetcherEnvironment`` the client will operate in
     public init(environment: FetcherEnvironment) {
         self.environment = environment
     }
