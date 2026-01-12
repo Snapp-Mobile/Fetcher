@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="Sources/Fetcher/Fetcher.docc/Resources/logo.png" width="200" alt="Fetcher Logo">
+  <img src="Sources/Fetcher/Fetcher.docc/Resources/Fetcher-logo.png" width="200" alt="Fetcher Logo">
 </div>
 
 # Fetcher
