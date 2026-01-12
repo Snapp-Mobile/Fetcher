@@ -16,6 +16,7 @@ struct NumericResponseMock: Codable {
     let data: Int
 }
 
+@MainActor
 final class ErrorHandlingTests: XCTestCase {
     let fetcher = Fetcher.mock
 
