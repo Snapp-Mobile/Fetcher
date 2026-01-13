@@ -1,6 +1,6 @@
 //
 //  APIURLMock.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 7.12.22.
 //
