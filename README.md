@@ -26,6 +26,10 @@ Key features include:
 - **Environment-Based Configuration**: Use the `FetcherEnvironment` protocol to inject dependencies like `URLSession` and custom logic, making your networking layer highly testable.
 - **Concurrency Utilities**: Helpers for running multiple requests in parallel.
 
+## Documentation
+
+For more information visit [Documentation](https://swiftpackageindex.com/Snapp-Mobile/Fetcher/0.1.0/documentation/fetcher).
+
 ## Installation
 
 Add `Fetcher` as a dependency to your `Package.swift` file:
