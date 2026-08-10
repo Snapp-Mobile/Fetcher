@@ -1,6 +1,6 @@
 //
 //  ServerErrorResponse.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 20.10.21.
 //
@@ -11,7 +11,7 @@ import Foundation
 struct ServerErrorResponse: Codable, Sendable {
     let message: String
 
-    /// the Zeplin API error as a ``Fetcher/APIError``
+    /// The API error as a ``Fetcher/APIError``
     var apiError: APIError {
         .serverError(reason: message)
     }

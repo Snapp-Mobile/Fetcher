@@ -16,6 +16,7 @@ struct NumericResponseMock: Codable {
     let data: Int
 }
 
+@MainActor
 final class ErrorHandlingTests: XCTestCase {
     let fetcher = Fetcher.mock
 
@@ -89,7 +90,7 @@ final class ErrorHandlingTests: XCTestCase {
             let numericResponse: NumericResponseMock = try await fetcher.fetch(FetcherAPIURL.getData)
             XCTFail("Response should no be present: \(numericResponse)")
         } catch let error {
-            XCTAssertEqual(error.localizedDescription, "Parser error: Expected to decode Int but found a string/data instead. - (type: Int, data)")
+            XCTAssertEqual(error.localizedDescription, "Parser error: Expected to decode Int but found a string instead. - (type: Int, data)")
         }
     }
 

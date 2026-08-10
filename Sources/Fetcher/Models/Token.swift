@@ -1,13 +1,13 @@
 //
 //  Token.swift
-//  
+//
 //
 //  Created by Ilian Konchev on 31.10.21.
 //
 
 import Foundation
 
-/// A model that represents an access token for the Zeplin API
+/// A model that represents an access token for an API
 public struct Token: Codable, Sendable {
     /// Access token that allows you to make requests to the API on behalf of a user
     public let accessToken: String
@@ -20,18 +20,20 @@ public struct Token: Codable, Sendable {
     /// Type of the token returned
     public let tokenType: String
 
-    /// Create a `ZeplinToken` instance
+    /// Create a `Token` instance
     /// - Parameters:
     ///   - accessToken: Access token that allows you to make requests to the API on behalf of a user
     ///   - expiresIn: Access token's lifetime in seconds
     ///   - refreshToken: Refresh token that allows you to obtain access tokens
     ///   - refreshExpiresIn: Refresh token's lifetime in seconds
     ///   - tokenType: Type of the token returned
-    public init(accessToken: String,
-                expiresIn: Int32,
-                refreshToken: String,
-                refreshExpiresIn: Int32,
-                tokenType: String) {
+    public init(
+        accessToken: String,
+        expiresIn: Int32,
+        refreshToken: String,
+        refreshExpiresIn: Int32,
+        tokenType: String
+    ) {
         self.accessToken = accessToken
         self.expiresIn = expiresIn
         self.refreshToken = refreshToken
