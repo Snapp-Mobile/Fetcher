@@ -8,8 +8,8 @@
 import Foundation
 import os.log
 
-extension OSLog {
-    private static var subsystem = Bundle.main.bundleIdentifier!
+public extension OSLog {
+    private static var subsystem = Bundle.main.bundleIdentifier ?? "Fetcher"
 
     /// Logs the view cycles like viewDidLoad.
     public static let viewCycle = OSLog(subsystem: subsystem, category: "ViewCycle")
